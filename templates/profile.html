@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Spendly{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="auth-title">Your profile</h1>
+            <p class="auth-subtitle">{{ user["email"] }}</p>
+        </div>
+
+        <div class="auth-card">
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+            {% if message %}
+            <div style="margin-bottom: 1rem; color: #15803d;">{{ message }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" class="form-input" value="{{ user['name'] }}" required>
+                </div>
+                <button type="submit" class="btn-submit">Save profile</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
